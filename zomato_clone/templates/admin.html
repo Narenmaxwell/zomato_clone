@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Orders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Admin Orders</h1>
+
+{% if orders %}
+    {% for order in orders %}   {# 🔥 REQUIRED #}
+        <div class="order-card">
+
+            <h3>Order #{{ order.id }}</h3>
+            <p>Customer: {{ order.user }}</p>
+            <p>Status: <b>{{ order.status }}</b></p>
+
+            <ul>
+                {% for item in order.order_items %}
+                    <li>
+                        {{ item.name }} × {{ item.qty }} — ₹{{ item.qty * item.price }}
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <p><b>Total: ₹{{ order.total }}</b></p>
+
+            {% if order.status == "pending" %}
+                <a href="/admin/accept/{{ order.id }}">✅ Accept Order</a>
+            {% else %}
+                <span>🚚 Accepted</span>
+            {% endif %}
+
+        </div>
+        <hr>
+    {% endfor %}
+{% else %}
+    <p>No orders yet</p>
+{% endif %}
+
+</body>
+</html>
+

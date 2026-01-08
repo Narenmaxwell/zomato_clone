@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart | Zomato</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="white-page">
+
+<header>
+    <h1>Zomato</h1>
+</header>
+
+<div class="container">
+
+    <h1>Your Cart</h1>
+
+    {% if cart and cart|length > 0 %}
+    <table class="cart-table">
+        <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+
+        {% set grand_total = 0 %}
+
+        {% for id, item in cart.items() %}
+        {% set item_total = item["qty"] * item["price"] %}
+        {% set grand_total = grand_total + item_total %}
+        <tr>
+            <td>{{ item["name"] }}</td>
+            <td>
+                <a href="/cart/decrease/{{ id }}">➖</a>
+                {{ item["qty"] }}
+                <a href="/cart/increase/{{ id }}">➕</a>
+            </td>
+            <td>₹{{ item["price"] }}</td>
+            <td>₹{{ item_total }}</td>
+        </tr>
+        {% endfor %}
+
+        <tr>
+            <td colspan="3"><b>Grand Total</b></td>
+            <td><b>₹{{ grand_total }}</b></td>
+        </tr>
+    </table>
+
+    <br>
+
+    <div class="cart-actions">
+        <a href="/checkout" class="btn primary">Place Order</a>
+        {% if session.get("restaurant_id") %}
+        <a href="/menu/{{ session.get('restaurant_id') }}" class="btn secondary">
+            ← Back to Menu
+        </a>
+        {% endif %}
+    </div>
+
+    {% else %}
+        <p>Your cart is empty</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

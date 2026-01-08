@@ -1,0 +1,448 @@
+form {
+    max-width: 400px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+/* ================= GLOBAL RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ================= GLOBAL BACKGROUND ================= */
+body {
+    min-height: 100vh;
+    color: #333;
+    background: url("/static/images/login.jpg") no-repeat center center/cover;
+    position: relative;
+}
+
+/* Dark overlay (used everywhere like Zomato) */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: -1;
+}
+
+/* ================= HEADER ================= */
+header {
+    background: #e23744;
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.user-name {
+    font-weight: 600;
+}
+
+/* ================= AUTH PAGES (LOGIN / SIGNUP / LOCATION) ================= */
+.auth-page {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-box {
+    width: 360px;
+    background: white;
+    padding: 28px 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    text-align: center;
+}
+
+.auth-box h2 {
+    margin-bottom: 22px;
+    color: #e23744;
+}
+
+.auth-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.auth-box input,
+.auth-box select {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #dcdcdc;
+    font-size: 15px;
+}
+
+.auth-box button {
+    padding: 12px;
+    background: #e23744;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-box p {
+    margin-top: 18px;
+}
+
+.auth-box a {
+    color: #e23744;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* ================= RESTAURANT GRID ================= */
+.restaurants-container {
+    padding: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+/* ================= RESTAURANT CARD ================= */
+.restaurant-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(0,0,0,0.35);
+}
+
+/* Full image cover (top of card) */
+.restaurant-image img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* Name & rating */
+.restaurant-info {
+    padding: 12px;
+}
+
+.restaurant-info h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.restaurant-info p {
+    font-size: 14px;
+    color: #555;
+}
+
+/* View menu button */
+.view-menu-btn {
+    display: block;
+    margin: 12px auto 18px;
+    padding: 10px 18px;
+    width: 120px;
+    background: #e23744;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* ================= MENU PAGE ================= */
+.menu-item {
+    background: white;
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu-item a {
+    background: #e23744;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+/* ================= CART PAGE ================= */
+.cart-item {
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+/* ================= WHITE BACKGROUND FOR RESTAURANTS PAGE ================= */
+
+.white-page {
+    background: #ffffff !important;
+}
+
+.white-page::before {
+    display: none;   /* remove dark overlay */
+}
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cart-table th, .cart-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.cart-table a {
+    margin: 0 8px;
+    font-size: 18px;
+    text-decoration: none;
+}
+/* ================= WHITE BACKGROUND PAGES ================= */
+.white-page {
+    background: #ffffff !important;
+    min-height: 100vh;
+}
+
+/* cart & order container clarity */
+.white-page .container {
+    background: #ffffff;
+}
+/* ===== LOGIN HEADER ===== */
+.login-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.login-header h1 {
+    color: white;
+    font-size: 28px;
+}
+
+.admin-login-link {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    background: rgba(0,0,0,0.3);
+    padding: 8px 14px;
+    border-radius: 6px;
+}
+
+.admin-login-link:hover {
+    background: rgba(0,0,0,0.5);
+}
+.cart-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+}
+
+.btn {
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+}
+
+.btn.primary {
+    background: #e23744;
+    color: white;
+}
+
+.btn.primary:hover {
+    background: #c62839;
+}
+
+.btn.secondary {
+    background: #f1f1f1;
+    color: #333;
+}
+
+.btn.secondary:hover {
+    background: #ddd;
+}
+.btn {
+    display: inline-block;
+    padding: 12px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn.primary {
+    background: #e23744;
+    color: white;
+}
+
+.btn.secondary {
+    background: #f1f1f1;
+    color: #333;
+}
+
+.btn.primary:hover {
+    background: #c62839;
+}
+
+.btn.secondary:hover {
+    background: #ddd;
+}
+/* ===== ORDER STATUS / ORDER PAGE ===== */
+
+body.white-page {
+    background: #f5f5f5;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.order-card {
+    background: #ffffff;
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.order-card h2 {
+    color: #e23744;
+    margin-bottom: 10px;
+}
+
+.order-card h3 {
+    margin-top: 20px;
+    color: #333;
+}
+
+.order-info p {
+    margin: 6px 0;
+    font-size: 15px;
+}
+
+.order-items {
+    list-style: none;
+    padding: 0;
+}
+
+.order-items li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 15px;
+}
+
+.order-items li:last-child {
+    border-bottom: none;
+}
+
+.total-amount {
+    font-size: 18px;
+    font-weight: bold;
+    color: #000;
+    margin-top: 15px;
+}
+
+.status {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.status.accepted {
+    color: green;
+}
+
+.status.pending {
+    color: orange;
+}
+
+.delivery-box {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fef3f4;
+    border-left: 5px solid #e23744;
+    border-radius: 6px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #e23744;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.btn.secondary {
+    background: #333;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+.btn.secondary {
+    background: #333;
+    color: #fff;
+}
+
+.btn.secondary:hover {
+    background: #000;
+    color: #fff;
+    cursor: pointer;
+}
+
+
+
+
+
+
+
+
+

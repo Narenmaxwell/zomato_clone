@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Status | Zomato</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f8f8f8;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: #e23744;
+            color: white;
+            padding: 18px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .page {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            width: 500px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            color: #e23744;
+            margin-top: 0;
+        }
+
+        hr {
+            margin: 15px 0;
+        }
+
+        .items {
+            list-style: none;
+            padding: 0;
+        }
+
+        .items li {
+            padding: 6px 0;
+        }
+
+        .total {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .status {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .accepted {
+            color: green;
+        }
+
+        .pending {
+            color: orange;
+        }
+
+        .box {
+            background: #fff3f3;
+            padding: 12px;
+            border-left: 5px solid #e23744;
+            margin-top: 15px;
+            border-radius: 6px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+        }
+
+        .btn-red {
+            background: #e23744;
+        }
+
+        .btn-dark {
+            background: #333;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    Zomato
+</header>
+
+<div class="page">
+    <div class="card">
+
+        <h2>🎉 Order Placed Successfully!</h2>
+
+        <p><b>Customer:</b> {{ order.user }}</p>
+        <p><b>Order ID:</b> {{ order.id }}</p>
+
+        <hr>
+
+        <h3>🍽️ Order Items</h3>
+        <ul class="items">
+            {% for item in order["items"] %}
+            <li>
+                {{ item["name"] }} × {{ item["qty"] }}
+                — ₹{{ item["qty"] * item["price"] }}
+            </li>
+            {% endfor %}
+        </ul>
+
+        <hr>
+
+        <p class="total">Total Amount: ₹{{ order.total }}</p>
+
+        <p class="status {% if order.status == 'accepted' %}accepted{% else %}pending{% endif %}">
+            {% if order.status == "accepted" %}
+                ✔ Accepted — Food will be delivered within 30 minutes
+            {% else %}
+                ⏳ Waiting for restaurant confirmation
+            {% endif %}
+        </p>
+
+        <!-- DELIVERY PERSON DETAILS -->
+        {% if order.get("delivery") %}
+        <div class="box">
+            <h4>🚚 Delivery Person</h4>
+            <p>👤 {{ order.delivery.name }}</p>
+            <p>📞 {{ order.delivery.mobile }}</p>
+        </div>
+        {% else %}
+        <div class="box">
+            <h4>🚚 Delivery Person</h4>
+            <p>Assigned Soon</p>
+            <p>Contact will be shared</p>
+        </div>
+        {% endif %}
+
+        <!-- ACTION BUTTONS -->
+        <a href="/order_status" class="btn btn-red">🔄 Check Order Status</a>
+        <br>
+        <a href="/" class="btn btn-dark">⬅ Back to Restaurants</a>
+
+    </div>
+</div>
+
+</body>
+</html>

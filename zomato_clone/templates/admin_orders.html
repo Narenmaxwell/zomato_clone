@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Orders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background: #f2f2f2;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: #e23744;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .admin-container {
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .order-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .order-items {
+            list-style: none;
+            padding: 0;
+        }
+
+        .order-items li {
+            padding: 6px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .pending {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .accepted {
+            color: green;
+            font-weight: bold;
+        }
+
+        .btn {
+            background: #e23744;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .box {
+            background: #fff6f6;
+            padding: 10px;
+            border-left: 4px solid #e23744;
+            margin-top: 10px;
+        }
+
+        input {
+            padding: 8px;
+            width: 100%;
+            margin: 6px 0;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Admin Dashboard</h2>
+    <p>Logged in as Admin</p>
+</header>
+
+<div class="admin-container">
+
+{% if orders and orders|length > 0 %}
+    {% for order in orders %}
+
+    <div class="order-card">
+
+        <h3>Order #{{ order["id"] }}</h3>
+        <p><b>Customer:</b> {{ order["user"] }}</p>
+
+        <!-- ORDER ITEMS -->
+        <ul class="order-items">
+            {% for item in order["items"] %}
+            <li>
+                🍽️ {{ item["name"] }} × {{ item["qty"] }}
+                — ₹{{ item["qty"] * item["price"] }}
+            </li>
+            {% endfor %}
+        </ul>
+
+        <p><b>Total:</b> ₹{{ order["total"] }}</p>
+
+        <p class="{% if order['status'] == 'accepted' %}accepted{% else %}pending{% endif %}">
+            Status: {{ order["status"] }}
+        </p>
+
+        <!-- CUSTOMER ADDRESS -->
+        <div class="box">
+            <h4>📦 Delivery Address</h4>
+            <p>🏠 {{ order["address"]["door"] }}, {{ order["address"]["street"] }}</p>
+            <p>📞 {{ order["address"]["mobile"] }}</p>
+            <p>💰 Payment: {{ order["address"]["payment"] | upper }}</p>
+        </div>
+
+        <!-- ACCEPT / DELIVERY DETAILS -->
+        {% if order["status"] == "pending" %}
+        <form method="post" action="/admin/accept/{{ order['id'] }}">
+            <input type="text" name="delivery_name" placeholder="Delivery Person Name" required>
+            <input type="text" name="delivery_mobile" placeholder="Delivery Person Mobile" required>
+            <button type="submit" class="btn">Accept Order</button>
+        </form>
+        {% else %}
+        <div class="box">
+            <h4>🚚 Delivery Assigned</h4>
+            <p>👤 {{ order["delivery"]["name"] }}</p>
+            <p>📞 {{ order["delivery"]["mobile"] }}</p>
+        </div>
+        {% endif %}
+
+    </div>
+
+    {% endfor %}
+{% else %}
+    <p style="text-align:center;">No orders yet.</p>
+{% endif %}
+
+</div>
+
+</body>
+</html>
+

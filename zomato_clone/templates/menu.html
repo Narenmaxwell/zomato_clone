@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menu | Zomato</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="white-page">
+
+<header>
+    <h1>Zomato</h1>
+</header>
+
+<div class="restaurants-container">
+
+{% for m in menu %}
+<div class="restaurant-card">
+
+    <div class="restaurant-image">
+        <img src="{{ url_for('static', filename='images/' ~ m['image']) }}"
+             alt="{{ m['item'] }}">
+    </div>
+
+    <div class="restaurant-info">
+        <h3>{{ m['item'] }}</h3>
+        <p>₹ {{ m['price'] }}</p>
+    </div>
+
+    <a href="{{ url_for('add_to_cart', item_id=m['id']) }}"
+       class="view-menu-btn">
+        Add to Cart
+    </a>
+
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>
+
+
+
+
+

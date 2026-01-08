@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Restaurants | Zomato</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="white-page">
+
+<header>
+    <h1>Zomato</h1>
+    <div class="user-area">
+        <span class="user-name">👤 {{ session.get("user") }}</span>
+        <a href="/logout">Logout</a>
+    </div>
+</header>
+
+<div class="restaurants-container">
+
+    {% for r in restaurants %}
+    <div class="restaurant-card">
+
+        <div class="restaurant-image">
+            <img src="{{ url_for('static', filename='images/' + r['image']) }}" alt="{{ r['name'] }}">
+        </div>
+
+        <div class="restaurant-info">
+            <h3>{{ r['name'] }}</h3>
+            <p>⭐ {{ r['rating'] }}</p>
+        </div>
+
+        <a href="{{ url_for('menu', restaurant_id=r['id']) }}" class="view-menu-btn">
+            View Menu
+        </a>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
+
+
